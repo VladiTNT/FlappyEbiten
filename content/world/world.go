@@ -23,6 +23,11 @@ func NewWorld(ctx *global.Context) *World {
 }
 
 func (w *World) Update() error {
+	w.Player.Update()
+
+	if inpututil.IsKeyJustPressed(ebiten.KeyTab) {
+		w.Ctx.Debug = !w.Ctx.Debug
+	}
 
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
 		return ebiten.Termination
@@ -37,9 +42,7 @@ func (w *World) Draw(screen *ebiten.Image) {
 	screen.DrawImage(w.Ctx.Textures.Background, opBackground)
 
 	// Player
-	opPlayer := new(ebiten.DrawImageOptions)
-	opPlayer.GeoM.Translate(40, 40)
-	screen.DrawImage(w.Player.Sprite.Play(), opPlayer)
+	w.Player.Draw(screen)
 
 	// Ground
 	opGround := new(ebiten.DrawImageOptions)

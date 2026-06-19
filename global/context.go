@@ -12,6 +12,8 @@ type Context struct {
 
 	Textures *Textures
 
+	Debug bool
+
 	ScreenWidth, ScreenHeight int
 }
 
@@ -22,6 +24,9 @@ func NewContext() *Context {
 	ctx.AssetLoader = ebitenplus.NewAssetLoader(res.Resources, func(err error) { panic(err) })
 
 	ctx.Textures = NewTextures(ctx.AssetLoader)
+
+	ctx.Debug = false
+
 	ctx.ScreenWidth = 320
 	ctx.ScreenHeight = 240
 
