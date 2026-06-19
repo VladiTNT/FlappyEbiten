@@ -26,5 +26,5 @@ func (b *Body) Update() {
 
 func (b *Body) DrawHitbox(screen *ebiten.Image) {
 	x, y, w, h := float32(b.Hitbox.X), float32(b.Hitbox.Y), float32(b.Hitbox.W), float32(b.Hitbox.H)
-	vector.StrokeRect(screen, x, y, w, h, 2, ebitenplus.RED, false)
+	vector.StrokeRect(screen, x, y, w, h, 1, ebitenplus.RED, false)
 }

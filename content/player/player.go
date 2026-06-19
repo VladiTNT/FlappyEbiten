@@ -38,7 +38,7 @@ func (p *Player) Update() {
 	physics.ApplyGravity(p.Body, GravityForce, GravityMaxVelocity)
 
 	// Jump
-	if inpututil.IsKeyJustPressed(ebiten.KeyUp) {
+	if inpututil.IsKeyJustPressed(ebiten.KeyUp) || inpututil.IsKeyJustPressed(ebiten.KeySpace) {
 		p.Body.VelY = -PlayerJumpForce
 	}
 
