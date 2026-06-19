@@ -13,6 +13,7 @@ type World struct {
 
 	Player *player.Player
 	Ground *Ground
+	Bars   *Pair
 }
 
 func NewWorld(ctx *global.Context) *World {
@@ -21,12 +22,14 @@ func NewWorld(ctx *global.Context) *World {
 
 		Player: player.NewPlayer(ctx),
 		Ground: NewGround(ctx),
+		Bars:   NewPair(ctx),
 	}
 }
 
 func (w *World) Update() error {
 	w.Player.Update()
 	w.Ground.Update()
+	w.Bars.Update()
 
 	if inpututil.IsKeyJustPressed(ebiten.KeyTab) {
 		w.Ctx.Debug = !w.Ctx.Debug
@@ -43,6 +46,12 @@ func (w *World) Draw(screen *ebiten.Image) {
 	// Background
 	opBackground := new(ebiten.DrawImageOptions)
 	screen.DrawImage(w.Ctx.Textures.Background, opBackground)
+
+	// Bars
+	w.Bars.Draw(screen)
+	if w.Ctx.Debug {
+		w.Bars.DrawHitbox(screen)
+	}
 
 	// Player
 	w.Player.Draw(screen)

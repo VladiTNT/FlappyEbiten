@@ -14,7 +14,7 @@ const (
 	PlayerAnimationDelay         = 200 * time.Millisecond
 	GravityForce         float64 = 0.2
 	GravityMaxVelocity   float64 = 5
-	PlayerJumpForce      float64 = 4
+	PlayerJumpForce      float64 = 3.5
 )
 
 type Player struct {
