@@ -24,15 +24,19 @@ type Pair struct {
 	X float64
 	// This Y value is the top of the gap between the bars.
 	Y float64
+
+	HasPoint bool
 }
 
-func NewPair(ctx *global.Context) *Pair {
+func NewPair(ctx *global.Context, x float64) *Pair {
 	return &Pair{
 		TopSprite:    ctx.Textures.TopBar,
 		BottomSprite: ctx.Textures.BottomBar,
 
-		X: 320,
+		X: x,
 		Y: float64(rand.Intn(80) + 30),
+
+		HasPoint: true,
 	}
 }
 

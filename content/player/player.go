@@ -11,10 +11,11 @@ import (
 )
 
 const (
-	PlayerAnimationDelay         = 200 * time.Millisecond
-	GravityForce         float64 = 0.2
-	GravityMaxVelocity   float64 = 5
-	PlayerJumpForce      float64 = 3.5
+	PlayerAnimationDelay = 200 * time.Millisecond
+	GravityForce         = 0.2
+	GravityMaxVelocity   = 5
+	PlayerJumpForce      = 3.5
+	PlayerHitboxOffset   = 4
 )
 
 type Player struct {
@@ -29,7 +30,7 @@ func NewPlayer(ctx *global.Context) *Player {
 	return &Player{
 		Context: ctx,
 		Sprite:  ebitenplus.NewAnimation(PlayerAnimationDelay, frames),
-		Body:    physics.NewBody(ebitenplus.Rrect(40, 40, 16, 16)),
+		Body:    physics.NewBody(ebitenplus.Rrect(40+PlayerHitboxOffset, 40+PlayerHitboxOffset, 8, 8)),
 	}
 }
 
@@ -49,11 +50,6 @@ func (p *Player) Update() {
 func (p *Player) Draw(screen *ebiten.Image) {
 	// Draw player sprite
 	opPlayer := new(ebiten.DrawImageOptions)
-	opPlayer.GeoM.Translate(p.Body.Hitbox.X, p.Body.Hitbox.Y)
+	opPlayer.GeoM.Translate(p.Body.Hitbox.X-PlayerHitboxOffset, p.Body.Hitbox.Y-PlayerHitboxOffset)
 	screen.DrawImage(p.Sprite.Play(), opPlayer)
-
-	// Debug hitbox
-	if p.Context.Debug {
-		p.Body.DrawHitbox(screen)
-	}
 }
