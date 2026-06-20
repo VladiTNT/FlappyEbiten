@@ -7,6 +7,7 @@ import (
 	"github.com/VladiTNT/FlappyEbiten/pkg/physics"
 	"github.com/VladiTNT/ebitenplus"
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/audio"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 )
 
@@ -22,15 +23,18 @@ type Player struct {
 	Context *global.Context
 	Sprite  *ebitenplus.Animation
 	Body    *physics.Body
+
+	JumpPlayer *audio.Player
 }
 
 func NewPlayer(ctx *global.Context) *Player {
 	frames := ebitenplus.ParseSpriteSheet(ctx.Textures.BirdSpriteSheet, 4, 16, 16, 2)
 
 	return &Player{
-		Context: ctx,
-		Sprite:  ebitenplus.NewAnimation(PlayerAnimationDelay, frames),
-		Body:    physics.NewBody(ebitenplus.Rrect(40+PlayerHitboxOffset, 40+PlayerHitboxOffset, 8, 8)),
+		Context:    ctx,
+		Sprite:     ebitenplus.NewAnimation(PlayerAnimationDelay, frames),
+		Body:       physics.NewBody(ebitenplus.Rrect(40+PlayerHitboxOffset, 40+PlayerHitboxOffset, 8, 8)),
+		JumpPlayer: ctx.AudioContext.NewPlayerF32FromBytes(ctx.SoundEffects.Jump),
 	}
 }
 
@@ -41,6 +45,10 @@ func (p *Player) Update() {
 	// Jump
 	if inpututil.IsKeyJustPressed(ebiten.KeyUp) || inpututil.IsKeyJustPressed(ebiten.KeySpace) {
 		p.Body.VelY = -PlayerJumpForce
+
+		// Audio for jump
+		p.JumpPlayer.Rewind()
+		p.JumpPlayer.Play()
 	}
 
 	// Physics update

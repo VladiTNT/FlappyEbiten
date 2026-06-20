@@ -2,7 +2,8 @@
 
 TODO:
 
-- Add sfx
+- Add death sound effect
+- Add collision to ground
 - Make start and end screen
 - Add bird rotation
 - Make better score counter

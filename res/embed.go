@@ -2,5 +2,5 @@ package res
 
 import "embed"
 
-//go:embed img/*
+//go:embed img/* audio/*
 var Resources embed.FS

@@ -8,6 +8,7 @@ import (
 	"github.com/VladiTNT/FlappyEbiten/global"
 	"github.com/VladiTNT/ebitenplus"
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/audio"
 	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 )
@@ -19,6 +20,8 @@ type World struct {
 	Player *player.Player
 	Ground *Ground
 	Bars   []*Pair
+
+	ScorePlayer *audio.Player
 }
 
 func NewWorld(ctx *global.Context) *World {
@@ -29,6 +32,8 @@ func NewWorld(ctx *global.Context) *World {
 		Player: player.NewPlayer(ctx),
 		Ground: NewGround(ctx),
 		Bars:   []*Pair{NewPair(ctx, 320), NewPair(ctx, 320+160), NewPair(ctx, 320+320)},
+
+		ScorePlayer: ctx.AudioContext.NewPlayerF32FromBytes(ctx.SoundEffects.Score),
 	}
 }
 
@@ -61,6 +66,10 @@ func (w *World) Update() error {
 		if bar.X == w.Player.Body.Hitbox.X && bar.HasPoint {
 			w.Score++
 			bar.HasPoint = false
+
+			// Score sound effect
+			w.ScorePlayer.Rewind()
+			w.ScorePlayer.Play()
 		}
 	}
 

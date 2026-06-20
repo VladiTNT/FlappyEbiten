@@ -10,7 +10,8 @@ type Context struct {
 	AudioContext *audio.Context
 	AssetLoader  *ebitenplus.AssetLoader
 
-	Textures *Textures
+	Textures     *Textures
+	SoundEffects *SoundEffects
 
 	Debug bool
 
@@ -24,6 +25,7 @@ func NewContext() *Context {
 	ctx.AssetLoader = ebitenplus.NewAssetLoader(res.Resources, func(err error) { panic(err) })
 
 	ctx.Textures = NewTextures(ctx.AssetLoader)
+	ctx.SoundEffects = NewSoundEffects(ctx.AssetLoader)
 
 	ctx.Debug = false
 
