@@ -4,6 +4,7 @@ import (
 	"github.com/VladiTNT/FlappyEbiten/res"
 	"github.com/VladiTNT/ebitenplus"
 	"github.com/hajimehoshi/ebiten/v2/audio"
+	"github.com/hajimehoshi/ebiten/v2/text/v2"
 )
 
 type Context struct {
@@ -12,8 +13,10 @@ type Context struct {
 
 	Textures     *Textures
 	SoundEffects *SoundEffects
+	MainFont     *text.GoTextFaceSource
 
-	Debug bool
+	Debug     bool
+	Highscore int
 
 	ScreenWidth, ScreenHeight int
 }
@@ -26,8 +29,10 @@ func NewContext() *Context {
 
 	ctx.Textures = NewTextures(ctx.AssetLoader)
 	ctx.SoundEffects = NewSoundEffects(ctx.AssetLoader)
+	ctx.MainFont = ctx.AssetLoader.LoadFont("fonts/PublicPixel-rv0pA.ttf")
 
 	ctx.Debug = false
+	ctx.Highscore = 0
 
 	ctx.ScreenWidth = 320
 	ctx.ScreenHeight = 240
