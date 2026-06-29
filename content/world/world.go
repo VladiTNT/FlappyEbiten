@@ -17,7 +17,8 @@ import (
 )
 
 const (
-	GroundY = 192
+	GroundY  = 192
+	CeilingY = -20
 )
 
 type State int
@@ -112,6 +113,11 @@ func (w *World) Update() error {
 
 	// Ground collision
 	if w.Player.Body.Hitbox.MaxY() >= GroundY {
+		w.Death()
+	}
+
+	// Ceiling collision
+	if w.Player.Body.Hitbox.Y <= CeilingY {
 		w.Death()
 	}
 
